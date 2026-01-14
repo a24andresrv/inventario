@@ -12,9 +12,12 @@ public class Producto {
     private Double precio;
     private Date fechaAlta;
 
+    @ManyToOne
+    @JoinColumn(name = "categoria_id")
+    private Categoria categoria;
+
     public Producto(){}
     public Producto(String nombre, Double precio) {
-        this.id = id;
         this.nombre = nombre;
         this.precio = precio;
         this.fechaAlta = new Date();
@@ -42,5 +45,11 @@ public class Producto {
     }
     public void setFechaAlta(Date fechaAlta) {
         this.fechaAlta = fechaAlta;
+    }
+    public Categoria getCategoria() {
+        return categoria;
+    }
+    public void setCategoria(Categoria categoria) {
+        this.categoria = categoria;
     }
 }

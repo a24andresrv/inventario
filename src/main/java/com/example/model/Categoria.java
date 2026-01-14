@@ -18,7 +18,7 @@ public class Categoria {
     private Integer id;
     private String nombre;
     private String descripcion;
-    @OneToMany(targetEntity = Producto.class)
+    @OneToMany(mappedBy = "categoria")
     private List<Producto> productos= new ArrayList<>();
     public Integer getId() {
         return id;

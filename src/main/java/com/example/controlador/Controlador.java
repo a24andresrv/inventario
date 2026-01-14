@@ -38,9 +38,8 @@ public class Controlador {
                     if (!categorias.isEmpty()) {
                         categoriaTemp = vista.seleccionarCategoria(categorias);
                         productoTemp = vista.crearProducto(categoriaTemp);
+                        productoTemp.setCategoria(categoriaTemp);  // Establecer la relación
                         gestorProducto.create(productoTemp);
-                        List<Producto> nuevaProductos = addProducto(productoTemp,categoriaTemp.getProductos());
-                        gestorCategoria.updateLista(categoriaTemp,nuevaProductos);
                     } else {
                         vista.noHayCategorias();
                     }

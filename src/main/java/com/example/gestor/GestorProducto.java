@@ -15,11 +15,19 @@ public class GestorProducto {
         try (EntityManager em = HibernateUtil.getEntityManager()) {
             tx = em.getTransaction();
             tx.begin();
-            //Comprbar si los parametros de producto no son nulos
+            
+            // Si el producto tiene categoría, hacer merge para obtener la entidad gestionada
+            if (producto.getCategoria() != null) {
+                Categoria cat = em.merge(producto.getCategoria());
+                producto.setCategoria(cat);
+            }
+            
             em.persist(producto);
             tx.commit();
         } catch (Exception e) {
-            tx.rollback();
+            if (tx != null && tx.isActive()) {
+                tx.rollback();
+            }
             System.out.println("No se ha creado el producto: "+e.getMessage());
         }
     }
